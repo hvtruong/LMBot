@@ -4,6 +4,7 @@ from features.helpers.locationClicker import LocationClicker
 from features.gather import GatherController
 from features.switchFrontline import FrontlineSwitcher
 from features.questFinder import QuestFinder
+from features.castleFinder import CastleFinder
 from features.features import *
 from features.features import CommonFeatures
 
@@ -12,12 +13,13 @@ transition_time = 1
 
 """God class Bot, run on compositions from feature classes"""
 class LMBot:
-    def __init__(self, processController, locationClicker, gatherController, frontlineSwitcher, questFinder, commonFeatures):
+    def __init__(self, processController, locationClicker, gatherController, frontlineSwitcher, questFinder, castleFinder, commonFeatures):
         self.processController = processController
         self.clicker = locationClicker
         self.gatherer = gatherController
         self.frontlineSwitcher = frontlineSwitcher
         self.questFinder = questFinder
+        self.castleFinder = castleFinder
         self.commonFeatures = commonFeatures
         
         # Restart if the window is not found
@@ -46,21 +48,31 @@ class LMBot:
             
             self.processController.get_window().activate()
             
-            # if (not self.clicker.locate("screenshots/gather/full.png", confidence=0.875)):
+            # if self.clicker.locate("screenshots/gather/full.png", confidence=0.875) is None:
             #     print("Gathering...")
-            #     self.gatherer.auto_gather(level="level5", resources=["food", "wood", "stone", "ore", "gold"])
+            #     self.gatherer.auto_gather(level="level5")
+            # self.gatherer.auto_attack_darkness(darknesses=["dn"])
             
-            # self.questFinder.auto_find_quest(quests_200=["550"], quests_120=["330"])
+            self.questFinder.auto_find_quest(quests_200=["550"], quests_120=["270"])
             # self.frontlineSwitcher.switchFrontline(switchTime=300)
             # self.auto_shield()
-            # self.auto_open_chest()
-            # self.auto_help()
+            self.commonFeatures.auto_open_chest()
+            self.commonFeatures.auto_help()
             # self.commonFeatures.spam_attack()
             # self.commonFeatures.burn_der()
             # self.commonFeatures.farm()
-            for _ in range(17):
-                self.commonFeatures.hell_building()
-            break
+            # for _ in range(36):
+            #     self.commonFeatures.hell_building()
+            # break
+            # for _ in range(57):
+            #     self.commonFeatures.hell_building_no_help()
+            # break
+            # while True:
+            #     self.commonFeatures.auto_open_chest()
+            #     self.commonFeatures.auto_help()
+            # self.gatherer.auto_hunt(monsters=["food1", "food2"])
+            # self.castleFinder.auto_locate_castle(name="[Dnd]HZT Nicolas")
+            # break
 
 if __name__ == "__main__":
     offset = 0
@@ -74,7 +86,8 @@ if __name__ == "__main__":
     gatherController = GatherController(window, window_region, window_center_location, locationClicker)
     frontlineSwitcher = FrontlineSwitcher(locationClicker)
     questFinder = QuestFinder(window, window_region, locationClicker)
+    castleFinder = CastleFinder(window, window_region, window_center_location, locationClicker)
     commonFeatures = CommonFeatures(locationClicker)
     
-    bot = LMBot(processController, locationClicker, gatherController, frontlineSwitcher, questFinder, commonFeatures)
+    bot = LMBot(processController, locationClicker, gatherController, frontlineSwitcher, questFinder, castleFinder, commonFeatures)
     bot.run()

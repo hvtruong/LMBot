@@ -83,6 +83,39 @@ class TextDetector:
                     return waiting_time if waiting_time > 0 else 0
             
         return 0  # Return 0 if no valid time is found
+    
+    def detect_name(self, name):
+            image = self.sct.grab(self.region)
+            image = np.array(image)
+            image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
+            
+            boxes, scale_W, scale_H = self.detect_text_with_rescaling(image)
+                
+            for box in boxes:
+                pts = np.array(box, dtype=np.int32)
+                x, y, w, h = cv2.boundingRect(pts)
+                x = int(x * scale_W)
+                y = int(y * scale_H)
+                w = int(w * scale_W)
+                h = int(h * scale_H)
+                    
+                x = max(0, x)
+                y = max(0, y)
+                w = min(w, self.region[2] - x)
+                h = min(h, self.region[3] - y)
+                    
+                # Crop the detected region
+                cropped = image[y:y+h, x:x+w]
+    
+                # Use pytesseract to extract text
+                config = '--oem 1 --psm 7 -c tessedit_char_whitelist=0123456789:'  # You can adjust PSM for different text structures
+                text = pytesseract.image_to_string(cropped, config=config).strip()
+                print(text)
+                if text == name:
+                    print("found it!")
+                    return True
+                
+            return False
 
     def run(self):
         image = pyautogui.screenshot(region=self.region)

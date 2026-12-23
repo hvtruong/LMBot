@@ -36,6 +36,6 @@ with mss.mss() as sct:
             abs_x = center_x
             abs_y = center_y
 
-time_2 = time.time()
-while True:
-    print(pyautogui.position())
+# time_2 = time.time()
+# while True:
+#     print(pyautogui.position())

@@ -11,13 +11,10 @@ class CommonFeatures():
             time.sleep(0.3)
             if self.clicker.locate_and_click("./screenshots/chest/claim.png"):
                 time.sleep(0.5)
+            time.sleep(3)
 
     def auto_help(self):
-        if self.clicker.locate_and_click("./screenshots/help/helpIcon.png") or self.clicker.locate_and_click("./screenshots/help/helpIcon2.png"):
-            if self.clicker.locate_and_click("./screenshots/help/helpAll.png"):
-                time.sleep(0.5)
-                    
-            pyautogui.press("esc")
+        self.clicker.locate_and_click("./screenshots/help/helpIcon.png") or self.clicker.locate_and_click("./screenshots/help/helpIcon2.png") or self.clicker.locate_and_click("./screenshots/help/helpIcon3.png")
 
     def auto_complete_hell_buiding(self):
             """Completes Hell Building if available."""
@@ -33,7 +30,7 @@ class CommonFeatures():
             # Process the same for 16 times
             for _ in range(16):
                 for step in steps:
-                    if self.clicker.locate_and_click(step, confidence=0.85, click=False):
+                    if self.clicker.locate_and_click(step, confidence=0.825, click=False):
                         time.sleep(0.8)
                 
                 # Click on the building to complete it
@@ -96,7 +93,9 @@ class CommonFeatures():
                         time.sleep(0.5)
                         pyautogui.press("esc")
 
-    def hell_building(self, n=0):
+    def hell_building(self):
+        timeUpgrade = "screenshots/hellBuilding/timedUpgrade.png"
+        help = "screenshots/hellBuilding/help.png"
         steps = [
             "screenshots/hellBuilding/buildIcon.png",
             "screenshots/hellBuilding/manor.png",
@@ -104,8 +103,6 @@ class CommonFeatures():
             "screenshots/hellBuilding/manor1.png",
             "screenshots/hellBuilding/upgrade.png",
             "screenshots/hellBuilding/freeUpgrade.png",
-            "screenshots/hellBuilding/timeUpgrade.png",
-            "screenshots/hellBuilding/help.png",
             "screenshots/hellBuilding/X.png",
             "screenshots/hellBuilding/demolish.png",
             "screenshots/hellBuilding/useGem.png",
@@ -113,11 +110,71 @@ class CommonFeatures():
         ]
         for step in steps:
             if step == "screenshots/hellBuilding/freeUpgrade.png":
-                for _ in range(14):
-                    self.clicker.wait_til_appear_and_click(step)
-                    time.sleep(0.55)
-            self.clicker.wait_til_appear_and_click(step)
-            time.sleep(0.1)
+                time.sleep(0.2)
+                loc = self.clicker.locate(step)
+                while self.clicker.locate(timeUpgrade, confidence=0.95) is None:
+                    self.clicker.click(loc)
+                time.sleep(0.2)
+                timeUpgradeLoc = self.clicker.locate(timeUpgrade)
+                helpLoc = self.clicker.locate(help)
+                if timeUpgradeLoc is not None:
+                    self.clicker.click(timeUpgradeLoc)
+                    time.sleep(0.1)
+                    self.clicker.wait_til_appear_and_click(help)
+                elif helpLoc is not None:
+                    self.clicker.click(helpLoc)
+            else:
+                if step == "screenshots/hellBuilding/demolish.png":
+                    time.sleep(1)
+                if not self.clicker.wait_til_appear_and_click(step):
+                    while self.clicker.locate_and_click(img_path="screenshots/hellBuilding/buyAndUseGemNoShadow.png") is None and self.clicker.locate_and_click(img_path="screenshots/hellBuilding/useGem.png") is None:
+                        continue
+            time.sleep(0.2)
+            
+    def hell_building_no_help(self, autoRss=False):
+        timeUpgrade = "screenshots/hellBuilding/timedUpgrade.png"
+        help = "screenshots/hellBuilding/help.png"
+        cancel = "screenshots/hellBuilding/cancel.png"
+        speedUpIcon = "screenshots/hellBuilding/speedUpIcon.png"
+        steps = [
+            "screenshots/hellBuilding/buildIcon.png",
+            "screenshots/hellBuilding/manor.png",
+            "screenshots/hellBuilding/agreeBuilding.png",
+            "screenshots/hellBuilding/manor1.png",
+            "screenshots/hellBuilding/upgrade.png",
+            "screenshots/hellBuilding/freeUpgrade.png",
+            "screenshots/hellBuilding/X.png",
+            "screenshots/hellBuilding/demolish.png",
+            "screenshots/hellBuilding/buyAndUseGemNoShadow.png",
+            "screenshots/hellBuilding/yes.png"
+        ]
+        for step in steps:
+            if step == "screenshots/hellBuilding/freeUpgrade.png":
+                time.sleep(0.2)
+                loc = self.clicker.locate(step)
+                while self.clicker.locate(timeUpgrade, confidence=0.95) is None:
+                    self.clicker.click(loc)
+                time.sleep(0.2)
+                speedUpIconLoc = self.clicker.locate(speedUpIcon)
+                timeUpgradeLoc = self.clicker.locate(timeUpgrade)
+                helpLoc = self.clicker.locate(help)
+                
+                if speedUpIconLoc is not None:
+                    pyautogui.press('esc')
+                    time.sleep(0.2)
+                
+                if timeUpgradeLoc is not None:
+                    continue
+                elif helpLoc is not None:
+                    self.clicker.click(cancel)
+                    time.sleep(0.2)
+                    self.clicker.wait_til_appear_and_click("screenshots/hellBuilding/yes.png")
+                    time.sleep(0.2)
+            elif step == "screenshots/hellBuilding/X.png":
+                pyautogui.press('esc')
+            else:
+                self.clicker.wait_til_appear_and_click(step)
+            time.sleep(0.2)
 
     def spam_attack(self):
         steps = [

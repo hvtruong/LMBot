@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 import mss
 import pyautogui
+import time
 
 pyautogui.FAILSAFE = False
 
@@ -18,9 +19,13 @@ class LocationClicker():
         self.region = region
         self.sct = mss.mss()
         self.offset = offset
-        
+    
+    def click(self, loc):
+        pyautogui.click(loc)
+        return
+       
     def locate(self, image_path, region=None, confidence=0.8):
-        print(region)
+        print("Locating ", image_path)
         region_x, region_y, region_w, region_h = region or self.region
 
         # Load template (grayscale)
@@ -51,10 +56,10 @@ class LocationClicker():
             abs_y = center_y
 
             return (abs_x, abs_y)
-
         return None
 
     def wait_til_appear_and_click(self, image_path, region=None, confidence=0.8):
+        start_time = time.time()
         while True:
             location = self.locate(image_path, region, confidence)
             if location:
