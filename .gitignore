@@ -5,3 +5,14 @@ venv/
 .env
 .env.*
 .vscode/
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Runtime outputs
+logs/
+captures/
+experiments/*.png
