@@ -1,0 +1,18 @@
+game:
+  width: 1600
+  height: 900
+
+capture:
+  timeout: 5.0
+
+input:
+  click_hold: 0.05
+  drag_duration: 0.4
+  drag_steps: 20
+
+vision:
+  template_threshold: 0.85
+
+paths:
+  templates: assets/templates
+  screenshots: screenshots
